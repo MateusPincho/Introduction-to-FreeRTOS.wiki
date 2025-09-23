@@ -10,7 +10,7 @@ Parte I - Fundamentos de RTOS
 Parte II - Configuração do Ambiente de Desenvolvimento
 
 2. [Instalação e Configuração no ESP32](https://github.com/MateusPincho/Introduction-to-FreeRTOS/wiki/Cap-02-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-no-ESP32)
-3. [Simulação no Computador(https://github.com/MateusPincho/Introduction-to-FreeRTOS/wiki/Cap-03-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-na-Raspberry-Pi-Pico)
+3. [Simulação no Computador](https://github.com/MateusPincho/Introduction-to-FreeRTOS/wiki/Cap-03-%E2%80%90-Instala%C3%A7%C3%A3o-e-Configura%C3%A7%C3%A3o-no-Linux)
 
 Parte III - Tutoriais Práticos de Utilização do FreeRTOS
 
