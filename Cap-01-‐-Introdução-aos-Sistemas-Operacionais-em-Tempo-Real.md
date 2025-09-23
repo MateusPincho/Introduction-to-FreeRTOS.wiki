@@ -92,7 +92,7 @@ void main() {
     for(;;);
 }
 ```
-A grande diferença está na função `vTaskDelay()`. Ela não bloqueia todo o sistema. Em vez disso, ela informa ao escalonador: "Esta tarefa não precisa fazer nada pelos próximos 1000ms. Por favor, execute outras tarefas que estejam prontas".
+A grande diferença está na função `vTaskDelay()`. Ela não bloqueia todo o sistema. Em vez disso, ela informa ao escalonador: "Esta tarefa não precisa fazer nada pelos próximos 1000ms. Por favor, execute outras tarefas que estejam prontas". O escalonador alterna a execução entre as tarefas, dando a ilusão de que elas rodam simultaneamente. Se um evento de alta prioridade ocorre, o escalonador pode preemptar (interromper) uma tarefa de menor prioridade para executar a mais importante.
 
 ### Vantagens do Uso de um RTOS
 - Modularidade 
@@ -104,3 +104,77 @@ A grande diferença está na função `vTaskDelay()`. Ela não bloqueia todo o s
 # Arquitetura do FreeRTOS
 
 O FreeRTOS é, em sua essência, um kernel. Ele se concentra em fazer uma coisa: gerenciar e sincronizar tarefas. Isto o faz ser extremamente leve e flexível, podendo ser utilizado em microcontroladores limitados em poder de processamento.
+
+O Kernel é responsável por gerenciar as tarefas (tasks) e o tempo. As tarefas são as unidades de execução do programa. Para que elas possam trabalhar juntas de forma sincronizada, o kernel oferece um conjunto de objetos para comunicação e sincronização (Filas, Semáforos e Mutexes). A arquitetura de uma aplicação com FreeRTOS pode ser ilustrada pelo diagrama abaixo.
+
+```
++-----------------------------------------------------------------+
+|                                                                 |
+|                    APLICAÇÃO DO USUÁRIO                         |
+|         (Tarefa 1, Tarefa 2, Tarefa 3, ..., Tarefa N)           |
+|                                                                 |
++-----------------------------------------------------------------+
+|                  API PÚBLICA DO FreeRTOS                        |
+| (xTaskCreate(), xQueueSend(), xSemaphoreTake(), vTaskDelay())   |
++-----------------------------------------------------------------+
+|                               |                                 |
+|   GERENCIAMENTO DE MEMÓRIA    |    OBJETOS DE COMUNICAÇÃO       |
+|    (heap_1.c ... heap_5.c)    |     (Filas, Semáforos, Mutexes) |
+|                               |                                 |
++-------------------------------+---------------------------------+
+|                                                                 |
+|                         KERNEL (Scheduler)                      |
+|                 (Gerenciamento e Escalonamento de Tarefas)      |
+|                                                                 |
++-----------------------------------------------------------------+
+|                                                                 |
+|                  CAMADA PORTÁVEL (PORT LAYER)                   |
+|         (Código específico do hardware: Ex: ARM Cortex-M3,      |
+|                      ESP32, RISC-V, etc.)                       |
+|                                                                 |
++-----------------------------------------------------------------+
+|                                                                 |
+|                          HARDWARE                               |
+|                    (CPU, Timers, Memória)                       |
+|                                                                 |
++-----------------------------------------------------------------+
+```
+
+### Execução de Tarefas
+
+No FreeRTOS, a aplicação é dividida em pequenas partes independentes chamadas Tarefas. Cada tarefa é essencialmente uma função C que nunca retorna e possui seu próprio:
+* Laço Infinito: A estrutura básica de uma tarefa é um for(;;) ou while(1).
+
+* Pilha (Stack): Uma área de memória exclusiva para suas variáveis locais, contexto de execução e chamadas de função. O tamanho da pilha é definido na criação da tarefa e é uma fonte comum de bugs se for pequeno demais (stack overflow).
+
+* Prioridade: Um número que indica sua importância para o escalonador. Tarefas de maior prioridade rodam primeiro.
+
+* Estado: Uma tarefa pode estar em um dos seguintes estados:
+
+   * Executando (Running): A tarefa que está atualmente utilizando a CPU. Só pode haver uma neste estado por núcleo de CPU.
+
+   * Pronta (Ready): A tarefa está apta a executar, mas uma tarefa de prioridade igual ou superior está em execução.
+
+   * Bloqueada (Blocked): A tarefa está esperando por um evento (e.g., um vTaskDelay, chegada de dados em uma fila, liberação de um semáforo). Uma tarefa bloqueada não consome tempo de CPU.
+
+   * Suspensa (Suspended): A tarefa foi colocada "de lado" manualmente (via vTaskSuspend()) e não será considerada pelo escalonador até que seja explicitamente retomada (via vTaskResume()).
+
+```
+                                    vTaskResume()
+                                   <--------------
+              +-----------+         +-------------+
+              |           |-------->|             |
+              | Suspensa  |         |   Pronta    | <---+
+              |           |<--------|             |     | vTaskDelay(), xQueueReceive(), ...
+              +-----------+         +------+------+     | (Evento ocorre)
+       vTaskSuspend() |                    ^            |
+                      |                    |            |
+                      |      Preempção /   | Escalonador |
+                      |    Fim de Tick     | seleciona   |
+                      |                    |             |
+                      |   +----------------v---+         |
+                      +-->|                    |<--------+
+                          |     Executando     |
+                          |                    |--------> (A tarefa se bloqueia
+                          +--------------------+          esperando um evento)
+```
