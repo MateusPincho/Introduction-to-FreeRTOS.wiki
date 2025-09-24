@@ -56,3 +56,43 @@ Na nova janela aberta, vá na aba lateral esquerda, correspondente a sua pasta, 
 <img width="435" height="897" alt="image" src="https://github.com/user-attachments/assets/bbd5ab09-2665-48e6-bbc2-b776d8f200cb" />
 
 Abra-o e explore-o.
+
+#Execução
+Para executar o código na ESP32, será necessário buildar o projeto do seu código. Isso é necessário para que o CMakeList indexe para o compilador C do seu computador todos os arquivos necessários para a execução do projeto. Com a instalação da ESP-IDF, o VSCode fica configurado com ícones que representam o build, flash e Monitor Device. A build serve para construir a arquitetura do projeto, então dará todos os itens necessários para sua execução. O flash serve para colocar o código resultante do build no seu dispositivo, no nosso caso a ESP32. Já o Monitor Device serve para visualizar as saídas de print, ou LOGS, colocados no código. 
+
+Com o seu projeto aberto, clique na opção de build presente na barra inferior do VSCode. 
+
+<img width="1553" height="123" alt="image" src="https://github.com/user-attachments/assets/6ca7e85c-0c47-4df7-af87-d78fae695738" />
+
+Isso deverá iniciar o build do seu projeto. A primeira vez, é responsável pela construção inteira do seu projeto e demandará um tempo maior do que as demais vezes que você for "dar build".
+
+Após a build, precisamos agora transferir o arquivo para a ESP32, isso é feito, como explicado, através do flash. Clique no ícone correspondente ao flash para o dispositivo, também presente na barra inferior do VSCode.
+
+<img width="1553" height="123" alt="image" src="https://github.com/user-attachments/assets/e7fd51c6-b273-4b11-99cc-e9b6539f32ee" />
+
+Durante o flash do seu dispositivo, a seguinte mensagem irá aparecer no seu terminal do VSCode:
+
+<img width="1291" height="296" alt="{437CE5A9-65ED-4635-A74B-68BF2C0A2B32}" src="https://github.com/user-attachments/assets/2a5e826f-8c6f-4aaa-83b5-0dcf1e04b83f" />
+
+Isso indica que é necessário que você autorize o flash, isso é, autorize que o VSCode mude o código que está dentro da sua ESP32. A autorização é feita a partir do pressionamento do botão "Boot" presente na placa ESP32. 
+
+<img width="718" height="397" alt="image" src="https://github.com/user-attachments/assets/77809309-c1b0-4cc5-953d-45037bcb8eeb" />
+
+Segure o botão até que a seguinte mensagem apareça no terminal:
+
+<img width="1296" height="292" alt="{DA49931A-94EC-434A-A5CD-2DE7EB652EBD}" src="https://github.com/user-attachments/assets/ffa82428-c411-41fc-8076-fb5eb06b4d7b" />
+
+Após isso, o flash está feito. 
+
+Para visualizar as saídas implementadas no código, selecione o Monitor Device, também presente na aba inferior do VSCode.
+
+<img width="1315" height="99" alt="image" src="https://github.com/user-attachments/assets/fe54ba59-b09c-461f-90b5-85e0edbe6c38" />
+
+Após isso, o monitor será configurado e deverá exibir as mensagens configuradas inicialmente. 
+
+<img width="1083" height="456" alt="image" src="https://github.com/user-attachments/assets/ebe39379-37fd-4b2d-8cc9-7bee6ba20d8e" />
+
+Como exemplo, baixe o repositório e repita os passos aqui descritos, na parte de execução, do repositório: https://github.com/MateusFigueiredof3/Projeto_STR
+
+
+
