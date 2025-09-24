@@ -41,7 +41,7 @@ Ao clicar em real_time_stats, sua tela deve ficar assim:
 
 Clique em "Create Project using template real_time_stats"
 
-<img width="1460" height="897" alt="image" src="https://github.com/user-attachments/assets/95e811f5-426e-4e1c-aa4f-3cf1316ff77f" />
+<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/95e811f5-426e-4e1c-aa4f-3cf1316ff77f" />
 
 O VSCode emitirá um aviso de que a pasta foi criada e perguntará se você quer abrir o projeto em uma nova janela. Clique em Sim/Yes. Esse aviso aparacerá na parte inferior direita da sua tela.
 
