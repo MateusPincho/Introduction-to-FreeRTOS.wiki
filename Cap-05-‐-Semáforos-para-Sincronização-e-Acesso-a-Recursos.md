@@ -1,0 +1,1 @@
+# Semáforos para Sincronização e Acesso a Recursos
