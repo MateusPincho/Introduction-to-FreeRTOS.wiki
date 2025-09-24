@@ -21,14 +21,14 @@ Ao clicar, aguarde um tempo até ser perguntado qual ó framework que desejas ut
 Uma aba com o nome New Project, com o símbolo da ESP-IDF deve aparecer no VSCode, essa aba corresponde a aba de criação do projeto. 
 Dê um nome ao projeto, escolha a pasta que irá alocá-lo, escolha qual placa deseja utilizar, qual o kit que você está utilizando, o mais comum é o ESP-Wrover-Kit 3.3V. A escolha da porta serial que sua esp32 está conectada deve ser feito automaticamente se seu computador já reconhece a ESP32. Caso isso não ocorra, você precisará instalar o drive: cp210x, que é o responsável por dar reconhecimento a ESP32 no windows. Há um tutorial disponível em: https://randomnerdtutorials.com/install-esp32-esp8266-usb-drivers-cp210x-windows/. 
 
-<img width="1460" height="885" alt="image" src="https://github.com/user-attachments/assets/03b5c055-d9db-4a13-b110-7d0a4d82c711" />
+<img width="1914" height="834" alt="image" src="https://github.com/user-attachments/assets/03b5c055-d9db-4a13-b110-7d0a4d82c711" />
 
 Após feitas as configurações, clique em "Choose Template".
 Essa nova aba, abrirá diversas opções de exemplo contidas na biblioteca que foi instalada junto ao ESP-IDF. Ela é muito útil para entender como são feitas as configurações iniciais dos pinos, gpios, pwms etc. Explore-a caso nunca tenha tido contato com microcontroladores. 
 Para o nosso caso, o mais útil a se explorar dessa biblioteca, é a parte correspondente, diretamente, ao freeRTOS. Isso pois a maioria dos exemplos contém o freeRTOS, mas não o utilizam diretamente, com uso de semáforos, mutex, filas etc. O seu uso é simplesmente para iniciar a esp32. 
 Sua aba inicial estará assim:
 
-<img width="1460" height="885" alt="image" src="https://github.com/user-attachments/assets/47797bf7-0355-49db-aeae-8ccc96be2e28" />
+<img width="1914" height="834" alt="image" src="https://github.com/user-attachments/assets/47797bf7-0355-49db-aeae-8ccc96be2e28" />
 
 Clique onde aparece o retângulo vermelho na imagem e selecione ESP-IDF, dessa forma, os templates correspondentes ao ESP-IDF irão aparecer. 
 Na nova aba, no retângulo que aparece "Search Template By Name", digite real_time_stats, ou simplesmente role a barra de rolagem até achar o freertos e o arquivo mencionado.
