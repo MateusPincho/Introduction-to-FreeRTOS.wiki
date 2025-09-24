@@ -49,7 +49,7 @@ O VSCode emitirá um aviso de que a pasta foi criada e perguntará se você quer
 
 Após clicar em Sim/Yes, uma nova janela do VSCode deve ser iniciada, com uma mensagem "Do you trust the authors of the files in this folder?" Clique em Yes, I trust the authors.
 
-<img width="1913" height="897" alt="image" src="https://github.com/user-attachments/assets/d96e2672-5cf0-4d79-9c10-25faa3c41955" />
+<img width="1914" height="834" alt="image" src="https://github.com/user-attachments/assets/d96e2672-5cf0-4d79-9c10-25faa3c41955" />
 
 Na nova janela aberta, vá na aba lateral esquerda, correspondente a sua pasta, e abra o menu "main". Nele, aparecerá o código C correspondente a programação da ESP32.
 
