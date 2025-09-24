@@ -57,7 +57,8 @@ Na nova janela aberta, vá na aba lateral esquerda, correspondente a sua pasta, 
 
 Abra-o e explore-o.
 
-#Execução
+# Execução
+
 Para executar o código na ESP32, será necessário buildar o projeto do seu código. Isso é necessário para que o CMakeList indexe para o compilador C do seu computador todos os arquivos necessários para a execução do projeto. Com a instalação da ESP-IDF, o VSCode fica configurado com ícones que representam o build, flash e Monitor Device. A build serve para construir a arquitetura do projeto, então dará todos os itens necessários para sua execução. O flash serve para colocar o código resultante do build no seu dispositivo, no nosso caso a ESP32. Já o Monitor Device serve para visualizar as saídas de print, ou LOGS, colocados no código. 
 
 Com o seu projeto aberto, clique na opção de build presente na barra inferior do VSCode. 
