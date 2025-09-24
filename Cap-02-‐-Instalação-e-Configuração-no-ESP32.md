@@ -7,7 +7,7 @@ Com o VSCode instalado, abra-o e acesse, no menu lateral, um ícone com a descri
 
 Na guia lateral que se abrir, digite: "ESP-IDF". Essa é a extensão nativa do VSCode para o ESP-IDF, que é o ambiente que utilizaremos para programar a nossa ESP32. Selecione o arquivo com nome "ESP-IDF". Uma tela deve ser aberta dentro do VSCode e uma aba com o nome "Extension: ESP-IDF" deve conter as informações sobre a extensão. Na tela aberta, clique em install. 
 
-<img width="1280" height="720" alt="image" src="https://github.com/user-attachments/assets/f59aead9-769d-4c91-82e2-7a407a900191" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/f59aead9-769d-4c91-82e2-7a407a900191" />
 
 # Configuração
 
